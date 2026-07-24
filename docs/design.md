@@ -29,19 +29,19 @@ Using a vector structure will handle abacus computations with the most simplicit
 2. Looking at the first column (ones), add the two values. In order to complete the operation, 0 - 1 we need to borrow a 1 from the next column, so but a 1 in the first borrow column. 10 - 1 is 9 and put that in the first result column.
 3. The next column was 0 and gave a borrow so technically is -1. Then we borrow from the next column to subtract 1, we have the operation 10 - 0 - 1 = 0.
 4. For the third column, it is the same. It was  0 and gave a borrow so technically is -1. Then we borrow from the next column to subtract 1, we have the operation 10 - 0 - 1 = 0.
-5. The final index, 4, was 1, gave away a borrow so we have 0. 0 − 0 = 0. Done and Result [9,9,9,0] and we can trim the leading zero giving the number, 999.
+5. The final index, 4, was 1, gave away a borrow so we have 0. 0 − 0 = 0. Done and Result [9,9,9,0] and trim any and all leading zeroes giving the number, 999.
 
 
 ## BigNum Class
-This is purely a math utility. It's main responsiblity is representing and operationing on a large number
-- Store digits
+This is purely a math utility and has no knowledge of RSA. It's main responsiblity is representing and operationing on a large number.
+- Store digits (as std::vector<int>)
 - construction from int or a string
 - add, subtract, multiply, divide
 - compare with another BigNum
 - Print itself as a string
 
 ## RSA Class
-This class relies on the logic of BigNum and its main responsiblity is encryption and decryption using RSA
+This class relies on BigNum but doesn't need to know the interal logic of its methods. Its main responsiblity is encryption and decryption using RSA
 - Generate keys
 - Encrypt a message
 - Decrypt a message
