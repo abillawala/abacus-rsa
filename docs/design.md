@@ -1,0 +1,49 @@
+# Design Document
+
+## Project Name
+Working name of Abacus-RSA
+
+## Language
+This arithmetic engine will use C++ because it doesn't have a built in arbitrary percision library that can handle large number operations. Operation overloading will allow for custom arithmetic logic that will blend smoothly with predefined operations.
+
+## Data Structure
+Using a vector structure will handle abacus computations with the most simplicity. Each element in std::vector<int> is a digit 0-9 and index 0 represents the ones place and increases by 10 to the right. I will use int type because in an abacus each value is represented by an integer 0-9 and RSA works in whole numbers. Each index holds a digit 0-9 and not bead states seen on an abacus because that represents a physical detail, only the resulting digit value is stored.
+
+## Addition Algorithm
+999 + 1 \
+![Addition Example](./wireframes/addition_algorithm.svg)
+
+### Steps:
+1. Assign the variables A and B to 999 and 1 respectively
+2. Looking at the first column (ones), add the two values. Since 9 + 1 is 10, fill the carry box with 1 and the result is 0.
+3. Since there is a carry value add the 1 to the next column in A. We get 9 + 1,  fill the carry box with 1 and the result is 00.
+4. For the final column repeat the same process as done for the previous columns and we get 000 and a carry value again
+5. since neither A nor B have a value we append 1 to [0,0,0] to get a result of [0,0,0,1], which reads as the number 1000.
+
+## Subtraction Algorithm
+1000 - 1 \
+![Subtraction Example](./wireframes/subtraction_algorithm.svg)
+
+### Steps:
+1. Assign the variables A and B to 1000 and 1 respectively
+2. Looking at the first column (ones), add the two values. In order to complete the operation, 0 - 1 we need to borrow a 1 from the next column, so but a 1 in the first borrow column. 10 - 1 is 9 and put that in the first result column.
+3. The next column was 0 and gave a borrow so technically is -1. Then we borrow from the next column to subtract 1, we have the operation 10 - 0 - 1 = 0.
+4. For the third column, it is the same. It was  0 and gave a borrow so technically is -1. Then we borrow from the next column to subtract 1, we have the operation 10 - 0 - 1 = 0.
+5. The final index, 4, was 1, gave away a borrow so we have 0. 0 − 0 = 0. Done and Result [9,9,9,0] and we can trim the leading zero giving the number, 999.
+
+
+## BigNum Class
+This is purely a math utility. It's main responsiblity is representing and operationing on a large number
+- Store digits
+- construction from int or a string
+- add, subtract, multiply, divide
+- compare with another BigNum
+- Print itself as a string
+
+## RSA Class
+This class relies on the logic of BigNum and its main responsiblity is encryption and decryption using RSA
+- Generate keys
+- Encrypt a message
+- Decrypt a message
+- Encode a string into a number (so you can encrypt text)
+- Decode a number back into a string
