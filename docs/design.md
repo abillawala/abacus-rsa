@@ -19,6 +19,16 @@ Using a vector structure will handle abacus computations with the most simplicit
 3. Since there is a carry value add the 1 to the next column in A. We get 9 + 1,  fill the carry box with 1 and the result is 00.
 4. For the final column repeat the same process as done for the previous columns and we get 000 and a carry value again
 5. since neither A nor B have a value we append 1 to [0,0,0] to get a result of [0,0,0,1], which reads as the number 1000.
+### General Algorithm Notes
+- The carry column will be tracked with a simple int carry variable that is updated after each iteration.
+- When the BigNum objects have different lengths, if an index doesn't exist for one BigNum, the algorithm should treat this as a 0.
+- At each column the sum is the digit from the first BigNum at that index, the digit from the second BigNum at that index and the carry from the previous column.
+- At each index of the result vector, the numeric value will represent the result that will be in that digit place of the final answer
+- The carry variable will include a value that needs to be added to the next column
+- when the loop ends and there is a remaining carry, the final value in the vector will be whatever that final carry is.
+- Created private BigNum(bool) constructor to create empty BigNum that can hold the result. The public constructors always push at least one digit and to build the result we need to start with an empty BigNum.
+- Adding explicit to private constructor so char type inputs into the constructor would refer to the private constructor which is inaccessible and cause the algorithm to stop running. 
+  - Added char type input for a constructor that delegates to the string type input constructor to handle string literals
 
 ## Subtraction Algorithm
 1000 - 1 \
