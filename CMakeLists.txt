@@ -12,7 +12,7 @@ add_library(abacus_rsa_lib STATIC
 
 # tells library where headers are 
 target_include_directories( abacus_rsa_lib
-    PRIVATE
+    PUBLIC
         include
 )
 

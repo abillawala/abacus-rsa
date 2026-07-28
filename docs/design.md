@@ -39,6 +39,8 @@ This is purely a math utility and has no knowledge of RSA. It's main responsibli
 - add, subtract, multiply, divide
 - compare with another BigNum
 - Print itself as a string
+### Edge Cases
+- When encountering a negative number the algorithm will throw an invalid argument error.
 
 ## RSA Class
 This class relies on BigNum but doesn't need to know the interal logic of its methods. Its main responsiblity is encryption and decryption using RSA

@@ -36,3 +36,17 @@
 *.app
 
 # End of https://www.toptal.com/developers/gitignore/api/c++
+
+# Build directory
+build/
+
+# VS Code settings
+.vscode/
+
+# macOS junk
+.DS_Store
+
+# CMake generated files
+CMakeCache.txt
+CMakeFiles/
+cmake_install.cmake
