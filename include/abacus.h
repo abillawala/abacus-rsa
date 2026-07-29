@@ -14,6 +14,11 @@ class BigNum {
         */
         explicit BigNum(bool);
         
+        /**
+         * @brief Trims leading zeroes
+        */
+        void trimLeadingZeros();
+
     public:
         /**
          * @brief Default Constructor: Constructs a new BigNum object representing zero.
@@ -48,8 +53,47 @@ class BigNum {
         */
         std::string toString() const;
 
-        // Custom operator+
+        /**
+         * @brief Custom operator>. Defines greater than logic such that it compares sizes and numeric value.
+         * 
+         * @param other BigNum object.
+         * @return true if .this is strictly greater than other in both size and numeric value.
+        */
+        bool operator>(const BigNum& other) const;
+
+        /**
+         * @brief Custom operator<. Defines less than logic such that it compares sizes and numeric value.
+         * 
+         * @param other BigNum object.
+         * @return true if .this is strictly less than other in both size and numeric value.
+        */
+        bool operator<(const BigNum& other) const;
+
+        /**
+         * @brief Custom operator==. Defines equal to logic such that it compares sizes and numeric value.
+         * 
+         * @param other BigNum object.
+         * @return true if .this is strictly equal to other in both size and numeric value.
+        */
+        bool operator==(const BigNum& other) const;
+
+        /**
+         * @brief Custom operator+. Defines addition algorithm with carry variable to return a resulting BigNum.
+         * 
+         * @param other BigNum object
+         * @return result BigNum object that is the sum of two BigNum objects
+        */
         BigNum operator+(const BigNum& other) const;
+
+        /**
+         * @brief Custom operator-. Defines subtraction algorithm with borrow 
+         *        variable to return a resulting BigNum. BigNum A - BigNum B, 
+         *        where A > B.
+         * 
+         * @param other BigNum object
+         * @return result BigNum object subtracting two BigNum objects.
+        */
+        BigNum operator-(const BigNum& other) const;
 };
 
 #endif  // ABACUS_H

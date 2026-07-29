@@ -19,7 +19,7 @@ Using a vector structure will handle abacus computations with the most simplicit
 3. Since there is a carry value add the 1 to the next column in A. We get 9 + 1,  fill the carry box with 1 and the result is 00.
 4. For the final column repeat the same process as done for the previous columns and we get 000 and a carry value again
 5. since neither A nor B have a value we append 1 to [0,0,0] to get a result of [0,0,0,1], which reads as the number 1000.
-### General Algorithm Notes
+### General Addition Algorithm Notes
 - The carry column will be tracked with a simple int carry variable that is updated after each iteration.
 - When the BigNum objects have different lengths, if an index doesn't exist for one BigNum, the algorithm should treat this as a 0.
 - At each column the sum is the digit from the first BigNum at that index, the digit from the second BigNum at that index and the carry from the previous column.
@@ -39,8 +39,12 @@ Using a vector structure will handle abacus computations with the most simplicit
 2. Looking at the first column (ones), add the two values. In order to complete the operation, 0 - 1 we need to borrow a 1 from the next column, so but a 1 in the first borrow column. 10 - 1 is 9 and put that in the first result column.
 3. The next column was 0 and gave a borrow so technically is -1. Then we borrow from the next column to subtract 1, we have the operation 10 - 0 - 1 = 0.
 4. For the third column, it is the same. It was  0 and gave a borrow so technically is -1. Then we borrow from the next column to subtract 1, we have the operation 10 - 0 - 1 = 0.
-5. The final index, 4, was 1, gave away a borrow so we have 0. 0 − 0 = 0. Done and Result [9,9,9,0] and trim any and all leading zeroes giving the number, 999.
-
+5. The final index, 4, was 1, gave away a borrow so we have 0. 0 − 0 = 0. Done and Result [9,9,9,0] and trim any and all leading zeros giving the number, 999.
+### General Subtraction Algorithm Notes
+- To ensure for sufficient values for RSA, this algorithm will throw an exception when the value being subtracted is greater than the value it is being subtracted from. 
+- Borrow is going to be a basic int type, if inorder to subtract the digit has to borrow, borrow will be one and saved for the next digit and subtraction with the borrow will proceed. At the next digit the subtraction will be updated to include +1 fromt the borrow.
+- digitA - digitB - borrow is negative then add 10 and borrow from the next column. Otherewise set borrow to 0.
+- If a number is shrunk and there are leading zeros, a helper function trimLeadingZeros() will trim the zeros.
 
 ## BigNum Class
 This is purely a math utility and has no knowledge of RSA. It's main responsiblity is representing and operationing on a large number.

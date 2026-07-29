@@ -10,6 +10,15 @@ BigNum::BigNum(bool) {
 }
 
 /**
+ * @brief Trims leading zeroes
+ */
+void BigNum::trimLeadingZeros() {
+    while (numberDigits.size() > 1 && numberDigits.back() == 0) {
+        numberDigits.pop_back();
+    }
+}
+
+/**
  * @brief Default Constructor: Constructs a new BigNum object representing zero.
 */
 BigNum::BigNum() {
@@ -85,7 +94,74 @@ std::string BigNum::toString() const {
     return stringNumber;
 }
 
- // Custom operator+
+/**
+ * @brief Custom operator>. Defines greater than logic such that it compares sizes and numeric value.
+ * 
+ * @param other BigNum object.
+ * @return true if .this is strictly greater than other in both size and numeric value.
+*/
+bool BigNum::operator>(const BigNum& other) const {
+    if (numberDigits.size() < other.numberDigits.size()) return false;
+    else if (numberDigits.size() > other.numberDigits.size()) return true;
+    else if (numberDigits.size() == other.numberDigits.size()) {
+        for (size_t i = numberDigits.size(); i-- > 0;) {
+            if (numberDigits[i] > other.numberDigits[i]) {
+                return true;
+            }
+            else if (numberDigits[i] < other.numberDigits[i]) {
+                return false;
+            }
+        }
+    }
+    return false;
+}
+
+/**
+ * @brief Custom operator<. Defines less than logic such that it compares sizes and numeric value.
+ * 
+ * @param other BigNum object.
+ * @return true if .this is strictly less than other in both size and numeric value.
+*/
+bool BigNum::operator<(const BigNum& other) const {
+    if (numberDigits.size() < other.numberDigits.size()) return true;
+    else if (numberDigits.size() > other.numberDigits.size()) return false;
+    else if (numberDigits.size() == other.numberDigits.size()) {
+        for (size_t i = numberDigits.size(); i-- > 0;) {
+            if (numberDigits[i] > other.numberDigits[i]) {
+                return false;
+            }
+            else if (numberDigits[i] < other.numberDigits[i]) {
+                return true;
+            }
+        }
+    }
+    return false;
+}
+
+/**
+ * @brief Custom operator==. Defines equal to logic such that it compares sizes and numeric value.
+ * 
+ * @param other BigNum object.
+ * @return true if .this is strictly equal to other in both size and numeric value.
+*/
+bool BigNum::operator==(const BigNum& other) const {
+    if (numberDigits.size() == other.numberDigits.size()) {
+        for (size_t i = 0; i < numberDigits.size(); i++) {
+            if (numberDigits[i] != other.numberDigits[i]) {
+                return false;
+            }
+        }
+        return true;
+    }
+    return false;
+}
+
+/**
+ * @brief Custom operator+. Defines addition algorithm with carry variable to return a resulting BigNum.
+ * 
+ * @param other BigNum object
+ * @return result BigNum object that is the sum of two BigNum objects
+*/
  BigNum BigNum::operator+(const BigNum& other) const {
     BigNum result(true);    // created empty BigNum, to be populated
     int carry = 0;
@@ -112,3 +188,38 @@ std::string BigNum::toString() const {
 
     return result;
  }
+
+/**
+ * @brief Custom operator-. Defines subtraction algorithm with borrow 
+ *        variable to return a resulting BigNum. BigNum A - BigNum B, 
+ *        where A > B.
+ * 
+ * @param other BigNum object
+ * @return result BigNum object subtracting two BigNum objects.
+*/
+BigNum BigNum::operator-(const BigNum& other) const {
+    // Error Case: for A - B, B > A
+    if (other > *this) {
+        throw std::invalid_argument("Invalid argument: Can't subtract by a larger value, no negative results.");
+    }
+    
+    BigNum result(true);        // created empty BigNum, to be populated
+    int borrow = 0;
+
+    for(size_t i = 0; i < numberDigits.size(); i++) {
+        int digitA = (i < numberDigits.size()) ? numberDigits[i] : 0;
+        int digitB = (i < other.numberDigits.size()) ? other.numberDigits[i] : 0;
+        int digitSubtraction = digitA - digitB - borrow;
+
+        if(digitSubtraction < 0) {
+            borrow = 1;
+            result.numberDigits.push_back(digitSubtraction + 10);
+        }
+        else {
+            borrow = 0;
+            result.numberDigits.push_back(digitSubtraction);
+        }
+    }
+    result.trimLeadingZeros();
+    return result;
+}
