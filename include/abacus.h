@@ -9,7 +9,8 @@ class BigNum {
         std::vector<int> numberDigits;
 
         /**
-         * @brief Private constructor for internal use. Creates a blank BigNum for internal arithmetic
+         * @brief Private constructor for internal use. Creates a blank BigNum
+         *        for internal arithmetic
          * 
         */
         explicit BigNum(bool);
@@ -21,7 +22,8 @@ class BigNum {
 
     public:
         /**
-         * @brief Default Constructor: Constructs a new BigNum object representing zero.
+         * @brief Default Constructor: Constructs a new BigNum object 
+         *        representing zero.
         */
         BigNum();
 
@@ -54,31 +56,38 @@ class BigNum {
         std::string toString() const;
 
         /**
-         * @brief Custom operator>. Defines greater than logic such that it compares sizes and numeric value.
+         * @brief Custom operator>. Defines greater than logic such that it 
+         *        compares sizes and numeric value.
          * 
          * @param other BigNum object.
-         * @return true if .this is strictly greater than other in both size and numeric value.
+         * @return true if .this is strictly greater than other in both size 
+         *         and numeric value.
         */
         bool operator>(const BigNum& other) const;
 
         /**
-         * @brief Custom operator<. Defines less than logic such that it compares sizes and numeric value.
+         * @brief Custom operator<. Defines less than logic such that it 
+         *        compares sizes and numeric value.
          * 
          * @param other BigNum object.
-         * @return true if .this is strictly less than other in both size and numeric value.
+         * @return true if .this is strictly less than other in both size and
+         *         numeric value.
         */
         bool operator<(const BigNum& other) const;
 
         /**
-         * @brief Custom operator==. Defines equal to logic such that it compares sizes and numeric value.
+         * @brief Custom operator==. Defines equal to logic such that it 
+         *        compares sizes and numeric value.
          * 
          * @param other BigNum object.
-         * @return true if .this is strictly equal to other in both size and numeric value.
+         * @return true if .this is strictly equal to other in both size and
+         *         numeric value.
         */
         bool operator==(const BigNum& other) const;
 
         /**
-         * @brief Custom operator+. Defines addition algorithm with carry variable to return a resulting BigNum.
+         * @brief Custom operator+. Defines addition algorithm with carry
+         *        variable to return a resulting BigNum.
          * 
          * @param other BigNum object
          * @return result BigNum object that is the sum of two BigNum objects
@@ -94,6 +103,15 @@ class BigNum {
          * @return result BigNum object subtracting two BigNum objects.
         */
         BigNum operator-(const BigNum& other) const;
+
+        /**
+         * @brief Custom operator*. Defines multiplication algorithm with carry
+         *        variable to return a resulting BigNum.
+         * 
+         * @param other BigNum object.
+         * @return result BigNum object multiplying two BigNum objects.
+        */
+        BigNum operator*(const BigNum& other) const;
 };
 
 #endif  // ABACUS_H

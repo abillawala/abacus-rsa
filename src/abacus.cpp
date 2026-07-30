@@ -3,7 +3,8 @@
 #include <algorithm>
 
 /**
- * @brief Private constructor for internal use. Creates a blank BigNum for internal arithmetic
+ * @brief Private constructor for internal use. Creates a blank BigNum for 
+ *        internal arithmetic
 */
 BigNum::BigNum(bool) {
     // intentionaly left empty to create blank BigNum
@@ -19,7 +20,8 @@ void BigNum::trimLeadingZeros() {
 }
 
 /**
- * @brief Default Constructor: Constructs a new BigNum object representing zero.
+ * @brief Default Constructor: Constructs a new BigNum object representing
+ *        zero.
 */
 BigNum::BigNum() {
     numberDigits.push_back(0);
@@ -95,10 +97,12 @@ std::string BigNum::toString() const {
 }
 
 /**
- * @brief Custom operator>. Defines greater than logic such that it compares sizes and numeric value.
+ * @brief Custom operator>. Defines greater than logic such that it compares 
+ *        sizes and numeric value.
  * 
  * @param other BigNum object.
- * @return true if .this is strictly greater than other in both size and numeric value.
+ * @return true if .this is strictly greater than other in both size and 
+ *         numeric value.
 */
 bool BigNum::operator>(const BigNum& other) const {
     if (numberDigits.size() < other.numberDigits.size()) return false;
@@ -117,10 +121,12 @@ bool BigNum::operator>(const BigNum& other) const {
 }
 
 /**
- * @brief Custom operator<. Defines less than logic such that it compares sizes and numeric value.
+ * @brief Custom operator<. Defines less than logic such that it compares sizes
+ *        and numeric value.
  * 
  * @param other BigNum object.
- * @return true if .this is strictly less than other in both size and numeric value.
+ * @return true if .this is strictly less than other in both size and numeric 
+ *         value.
 */
 bool BigNum::operator<(const BigNum& other) const {
     if (numberDigits.size() < other.numberDigits.size()) return true;
@@ -139,10 +145,12 @@ bool BigNum::operator<(const BigNum& other) const {
 }
 
 /**
- * @brief Custom operator==. Defines equal to logic such that it compares sizes and numeric value.
+ * @brief Custom operator==. Defines equal to logic such that it compares sizes
+ *        and numeric value.
  * 
  * @param other BigNum object.
- * @return true if .this is strictly equal to other in both size and numeric value.
+ * @return true if .this is strictly equal to other in both size and numeric 
+ *         value.
 */
 bool BigNum::operator==(const BigNum& other) const {
     if (numberDigits.size() == other.numberDigits.size()) {
@@ -157,7 +165,8 @@ bool BigNum::operator==(const BigNum& other) const {
 }
 
 /**
- * @brief Custom operator+. Defines addition algorithm with carry variable to return a resulting BigNum.
+ * @brief Custom operator+. Defines addition algorithm with carry variable to 
+ *        return a resulting BigNum.
  * 
  * @param other BigNum object
  * @return result BigNum object that is the sum of two BigNum objects
@@ -220,6 +229,41 @@ BigNum BigNum::operator-(const BigNum& other) const {
             result.numberDigits.push_back(digitSubtraction);
         }
     }
+    result.trimLeadingZeros();
+    return result;
+}
+
+/**
+ * @brief Custom operator*. Defines multiplication algorithm with carry
+ *        variable to return a resulting BigNum.
+ * 
+ * @param other BigNum object.
+ * @return result BigNum object multiplying two BigNum objects.
+*/
+BigNum BigNum::operator*(const BigNum& other) const {
+    size_t sizeA = numberDigits.size();
+    size_t sizeB = other.numberDigits.size();
+    BigNum result(true);
+    for (size_t i = 0; i < (sizeA + sizeB); i++) {
+        result.numberDigits.push_back(0);
+    }
+
+    int carry = 0;
+    for (size_t i = 0; i < sizeB; i++) {
+        carry = 0;
+        for (size_t j = 0; j < sizeA; j++) {
+            size_t pos = i + j;
+            int product = (other.numberDigits[i] * numberDigits[j]) 
+                           + result.numberDigits[pos] + carry;
+            result.numberDigits[pos] = product % 10;
+            carry = product / 10;
+        }
+
+        if (carry != 0) {
+            result.numberDigits[i + sizeA] = carry;
+        }
+    }
+
     result.trimLeadingZeros();
     return result;
 }

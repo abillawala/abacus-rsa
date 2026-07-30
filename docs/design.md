@@ -63,3 +63,23 @@ This class relies on BigNum but doesn't need to know the interal logic of its me
 - Decrypt a message
 - Encode a string into a number (so you can encrypt text)
 - Decode a number back into a string
+
+## Multiplication Algorithm
+123 * 45 \
+![Multiplication example](./wireframes/multiplication_algorithm.svg)
+
+### Steps:
+1. A = 123 as [3,2,1], B = 45 as [5,4]. Result is zeros, size m+n=5 because that is the maximum possible size of result. The outer loop goes through B digits, inner loop through A digits.
+2. At index 0 of result we mulitply 5 * 3 + R[0] = 15. We store 15 % 10 = 5 at R[0] and carry 1 forward.
+3. At index 1 of result we mulitply 5 * 2 + R[1] + carry 1 = 11. We store 1 at R[1], carry 1 forward.
+4. At index 2 of result we mulitply 5 * 1 + R[2] + carry 1 = 6. We store 6 at R[1].
+5. Now we move onto the next index of B, which is 4. At index = i + j = 1 we mulitply 4 * 3 + R[1] = 13. We store 3 at R[1], carry 1 forward.
+6. At index 2 of result we multiply 4 * 2 + R[2] + carry 1 = 15. We store 5 at R[2] and carry 1 forward.
+7. At index 3 of result we multiply 4 * 1 + R[3] + carry 1 = 5. We store 5 at R[3] and we've reached the end of both numbers.
+8. Result holds [5, 3, 5, 5, 0]. Trimming the leading zero this represents the number 5535.
+### General Multiplication Algorithm Notes
+- The carry variable will be tracked with a simple int carry variable that is updated after each iteration. It will the result of the multiplication and addition of the result at that index / 10.
+- The order of iteration will be represented by a nested for loop. THe outer loop will go through B digits and the inner loop through A digits.
+- Any leading zeros will be trimmed.
+- Each partial product lands at position i + j in the result vector, not just position i or j. 
+- Result vector starts as a vector of zeros with size m + n where m and n are the sizes of A and B.

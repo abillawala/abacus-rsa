@@ -166,3 +166,46 @@ TEST_CASE("Subtracting larger number") {
     BigNum numB("456");
     REQUIRE_THROWS(numA - numB);
 }
+
+/*          Multiplication Algorithm Tests          */
+TEST_CASE("Basic multiplication with same number of digits") {
+    BigNum numA("12");
+    BigNum numB("34");
+    REQUIRE((numA * numB).toString() == "408");
+}
+
+TEST_CASE("Basic multiplication with different number of digits") {
+    BigNum numA("123");
+    BigNum numB("45");
+    REQUIRE((numA * numB).toString() == "5535");
+}
+
+TEST_CASE("Multiplication by zero") {
+    BigNum numA("123");
+    BigNum numB("0");
+    REQUIRE((numA * numB).toString() == "0");
+}
+
+TEST_CASE("Multiplication by one") {
+    BigNum numA("123");
+    BigNum numB("1");
+    REQUIRE((numA * numB).toString() == "123");
+}
+
+TEST_CASE("Single digit multiplication") {
+    BigNum numA("7");
+    BigNum numB("9");
+    REQUIRE((numA * numB).toString() == "63");
+}
+
+TEST_CASE("Multiplication with large numbers") {
+    BigNum numA("999");
+    BigNum numB("999");
+    REQUIRE((numA * numB).toString() == "998001");
+}
+
+TEST_CASE("Multiplication of two zeros") {
+    BigNum numA("0");
+    BigNum numB("0");
+    REQUIRE((numA * numB).toString() == "0");
+}
