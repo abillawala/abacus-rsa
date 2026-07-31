@@ -83,3 +83,27 @@ This class relies on BigNum but doesn't need to know the interal logic of its me
 - Any leading zeros will be trimmed.
 - Each partial product lands at position i + j in the result vector, not just position i or j. 
 - Result vector starts as a vector of zeros with size m + n where m and n are the sizes of A and B.
+
+## Division Algorithm
+1292 / 4 \
+![Division example](./wireframes/multiplication_algorithm.svg)
+
+### Steps:
+1. Result starts as zeros and the remainder is 0. Division goes from right to left in the vector. So we will go from index 3 down to 0.
+2. At index 3 of result, remainder is 0 * 10 + A[3] = 1. 4 goes into 1, zero times. So R[3] = 0 and remainder = 1 - 4 * 0 = 1.
+3. At index 2 of result, remainder is 1 * 10 + A[2] = 12. 4 goes into 12, 3 times with no remainder. So R[2] = 3 and remainder = 12 - 4 * 3 = 0.
+4. At index 1 of result, remainder is 0 * 10 + A[1] = 9. 4 goes into 9, 2 times with a remainder of 1. So R[1] = 2 and remainder = 1.
+5. At index 0 of result, remainder is 1 * 10 + A[0] = 12. 4 goes into 12, 3 times with no remainder, so R[0] = 3 and remainder = 0.
+6. Result holds [3, 2, 3, 0]. Trimming the leading zero this represents the number 323.
+### General Division Algorithm Notes
+- The algorithm will iterate from right to left, so the algorithm will start from the the right most index of A and go down till index 0.
+- The remainder is a BigNum object that starts at zero. At each iteration remainder = remainder * BigNum(10) + BigNum(nextDigit).
+- Estimate of result digit
+  - trial subtraction: repeatedly subtract the divisor from the remainder until subtracting yeilds a negative answer. This is highly inefficent because with RSA, the numbers get large (ex 9999999 / 3) which would take thousands of iterations.
+  - 0-9 loop (implemented version): keep a best variable such that it is the largest number that satisfies the comparison, divisor * digit <= remainder. That is at most 10 iterations per digit regardless of how large the number is.
+- Verification of estimation: If remainder - (divisor * best) < divisor and divisor * best <= remainder
+- When the result digit is found, remainder = remainder - (divisor * best)
+- Edge Cases:
+  - When dividing by zero: throw invalid argument
+  - When A == B: then return 1
+  - When A < B: return A
