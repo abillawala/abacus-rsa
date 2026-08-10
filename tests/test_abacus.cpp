@@ -209,3 +209,58 @@ TEST_CASE("Multiplication of two zeros") {
     BigNum numB("0");
     REQUIRE((numA * numB).toString() == "0");
 }
+
+/*               Divde Algorithm Tests                   */
+TEST_CASE("Basic division return quotient") {
+    BigNum numA("1234");
+    BigNum numB("13");
+    REQUIRE((numA / numB).toString() == "94");
+}
+
+TEST_CASE("Basic modulo") {
+    BigNum numA("1234");
+    BigNum numB("13");
+    REQUIRE((numA % numB).toString() == "12");
+}
+
+TEST_CASE("Divide by one") {
+    BigNum numA("123");
+    BigNum numB("1");
+    REQUIRE((numA / numB).toString() == "123");
+}
+
+TEST_CASE("Modulo by one") {
+    BigNum numA("123");
+    BigNum numB("1");
+    REQUIRE((numA % numB).toString() == "0");
+}
+
+TEST_CASE("A equals B") {
+    BigNum numA("12");
+    BigNum numB("12");
+    REQUIRE((numA / numB).toString() == "1");
+}
+
+TEST_CASE("A less than B") {
+    BigNum numA("5");
+    BigNum numB("13");
+    REQUIRE((numA / numB).toString() == "0");
+}
+
+TEST_CASE("A less than B modulo") {
+    BigNum numA("5");
+    BigNum numB("13");
+    REQUIRE((numA % numB).toString() == "5");
+}
+
+TEST_CASE("Divide by zero") {
+    BigNum numA("12");
+    BigNum numB("0");
+    REQUIRE_THROWS(numA / numB);
+}
+
+TEST_CASE("Large Number division") {
+    BigNum numA("98901");
+    BigNum numB("999");
+    REQUIRE((numA / numB).toString() == "99");
+}

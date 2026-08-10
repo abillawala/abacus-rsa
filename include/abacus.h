@@ -20,6 +20,16 @@ class BigNum {
         */
         void trimLeadingZeros();
 
+        /**
+         * @brief 
+         * 
+         * @param other BigNum divisor
+         * @param quotient empty BigNUm passed in by reference
+         * @param remainder empty BigNum passed in by reference
+         * @return
+        */
+        void divide(const BigNum& other, BigNum& quotient, BigNum& remainder) const;
+
     public:
         /**
          * @brief Default Constructor: Constructs a new BigNum object 
@@ -84,6 +94,26 @@ class BigNum {
          *         numeric value.
         */
         bool operator==(const BigNum& other) const;
+        
+        /**
+         * @brief Custom operator<=. Defines less than equal to logic such that it compares sizes
+         *        and numeric value.
+         * 
+         * @param other BigNum object.
+         * @return true if .this is less than or equal to other in both size and numeric 
+         *         value.
+        */
+        bool operator<=(const BigNum& other) const;
+
+        /**
+         * @brief Custom operator>=. Defines less than equal to logic such that it compares sizes
+         *        and numeric value.
+         * 
+         * @param other BigNum object.
+         * @return true if .this is greater than or equal to other in both size and numeric 
+         *         value.
+        */
+        bool operator>=(const BigNum& other) const;
 
         /**
          * @brief Custom operator+. Defines addition algorithm with carry
@@ -112,6 +142,24 @@ class BigNum {
          * @return result BigNum object multiplying two BigNum objects.
         */
         BigNum operator*(const BigNum& other) const;
+
+        /**
+         * @brief Custom operator/. Defines division algorithm that returns 
+         *        BigNum quotient of division.
+         * 
+         * @param other BigNum object.
+         * @return quotient BigNum object dividing two BigNum objects.
+        */
+        BigNum operator/(const BigNum& other) const;
+
+        /**
+         * @brief Custom operator%. Defines module that represents the
+         *        remainder of division algorithm.
+         * 
+         * @param other BigNum object.
+         * @return remainder BigNum object of dividing two BigNum objects.
+        */
+        BigNum operator%(const BigNum& other) const;
 };
 
 #endif  // ABACUS_H

@@ -20,6 +20,53 @@ void BigNum::trimLeadingZeros() {
 }
 
 /**
+ * @brief 
+ * 
+ * @param other BigNum divisor
+ * @param quotient empty BigNum passed in by reference
+ * @param remainder empty BigNum passed in by reference
+ * @return
+*/
+void BigNum::divide(const BigNum& other, BigNum& quotient, BigNum& remainder) const {
+    // Edge Case: divide by 0
+    if(other.numberDigits.size() == 1 &&  other.numberDigits[0] == 0) {
+        throw std::invalid_argument("Invalid argument: Can't divide by zero.");
+    }
+
+    // Edge Case: A < B for A / B
+    if(*this < other) {
+        quotient = BigNum();
+        remainder = *this;
+        return;
+    }
+
+    size_t sizeA = numberDigits.size();
+
+    // initialize quotient vector
+    for(size_t i = 0; i < sizeA; i++) {
+        quotient.numberDigits.push_back(0);
+    }
+    
+    for(size_t i = sizeA; i-- > 0;) {
+        remainder = remainder * BigNum(10) + BigNum(numberDigits[i]);
+
+        size_t bestEstimation = 0;
+        // estimation check
+        for(size_t digit = 0; digit <= 9; digit++) {
+            if (other * BigNum((int)digit) <= remainder) {
+                bestEstimation = digit;
+            }
+        }
+
+        quotient.numberDigits[i] = bestEstimation;
+        remainder = remainder - (other * BigNum((int)bestEstimation));
+    }
+
+    quotient.trimLeadingZeros();
+    remainder.trimLeadingZeros();
+}
+
+/**
  * @brief Default Constructor: Constructs a new BigNum object representing
  *        zero.
 */
@@ -165,6 +212,30 @@ bool BigNum::operator==(const BigNum& other) const {
 }
 
 /**
+ * @brief Custom operator<=. Defines less than equal to logic such that it compares sizes
+ *        and numeric value.
+ * 
+ * @param other BigNum object.
+ * @return true if .this is less than or equal to other in both size and numeric 
+ *         value.
+*/
+bool BigNum::operator<=(const BigNum& other) const {
+    return (*this < other) || (*this == other);
+}
+
+/**
+ * @brief Custom operator>=. Defines less than equal to logic such that it compares sizes
+ *        and numeric value.
+ * 
+ * @param other BigNum object.
+ * @return true if .this is greater than or equal to other in both size and numeric 
+ *         value.
+*/
+bool BigNum::operator>=(const BigNum& other) const {
+    return (*this > other) || (*this == other);
+}
+
+/**
  * @brief Custom operator+. Defines addition algorithm with carry variable to 
  *        return a resulting BigNum.
  * 
@@ -266,4 +337,30 @@ BigNum BigNum::operator*(const BigNum& other) const {
 
     result.trimLeadingZeros();
     return result;
+}
+
+/**
+ * @brief Custom operator/. Defines division algorithm that returns 
+ *        BigNum quotient of division.
+ * 
+ * @param other BigNum object.
+ * @return quotient BigNum object dividing two BigNum objects.
+*/
+BigNum BigNum::operator/(const BigNum& other) const {
+    BigNum quotient(true), remainder(true);
+    divide(other, quotient, remainder);
+    return quotient;
+}
+
+/**
+ * @brief Custom operator%. Defines module that represents the
+ *        remainder of division algorithm.
+ * 
+ * @param other BigNum object.
+ * @return remainder BigNum object of dividing two BigNum objects.
+*/
+BigNum BigNum::operator%(const BigNum& other) const {
+    BigNum quotient(true), remainder(true);
+    divide(other, quotient, remainder);
+    return remainder;
 }
